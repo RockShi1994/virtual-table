@@ -1,7 +1,7 @@
 {
     "name": "virtual-table",
     "template": "monorepo",
-    "version": "1.0.0",
+    "version": "0.0.0",
     "type": "module",
     "scripts": {
         "prepare": "node ./prepare.mjs",
