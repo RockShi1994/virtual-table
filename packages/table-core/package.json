@@ -24,10 +24,13 @@
         "@gez/lint": "3.0.0-beta.43",
         "@types/node": "22.9.0",
         "@vitest/coverage-v8": "2.1.5",
+        "csstype": "^3.1.3",
         "stylelint": "16.10.0",
         "typescript": "5.6.3",
         "unbuild": "2.0.0",
-        "vitest": "2.1.5"
+        "vitest": "2.1.5",
+        "vue": "^3.5.24",
+        "vue-class-setup": "1.4.4"
     },
     "type": "module",
     "private": false,
