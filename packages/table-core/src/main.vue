@@ -1,16 +1,16 @@
 <template>
-    <div>
-        {{ rowKey }}
-        {{ colGroup.length }}
-
-        {{ columns.length }}
-
-        {{ data.length }}
-        <table class="virtual-table">
+    <div class="virtual-table-container">
+        {{ colGroup }}
+        <table class="virtual-table-header">
             <colgroup>
                 <col v-for="item in colGroup" :style="item"></col>
             </colgroup>
             <table-header :columns="columns"></table-header>
+        </table>
+        <table class="virtual-table-body">
+            <colgroup>
+                <col v-for="item in colGroup" :style="item"></col>
+            </colgroup>
             <table-body :columns="columns" :data="data" :row-key="rowKey"></table-body>
         </table>
     </div>
@@ -35,10 +35,19 @@ class App extends Define<Props, Emit> {
 
     public get colGroup() {
         return this.columns.map((item) => {
+            // 假设实际宽度为 40px
+            const actualWidth = 40;
+            // 宽度设置为 实际宽度 设置宽度 最小宽度 中的最大值
+            const width =
+                Math.max(actualWidth, item.width || 0, item.minWidth || 0) +
+                'px';
+            // 最小宽度设置为 实际宽度 最小宽度 中的最大值
+            const minWidth = Math.max(actualWidth, item.minWidth || 0) + 'px';
+            const maxWidth = item.maxWidth ? item.maxWidth + 'px' : undefined;
             return {
-                width: Math.max(item.width || 40, item.minWidth || 40),
-                minWidth: Math.max(item.minWidth || 40),
-                maxWidth: item.maxWidth || undefined
+                width: width,
+                minWidth: minWidth,
+                maxWidth: maxWidth
             };
         });
     }
@@ -61,7 +70,7 @@ export default defineComponent({
     ...App.inject()
 });
 </script>
-<script lang="ts" setup>
+<script setup lang="ts">
 export interface Props {
     /**
      * 列配置
@@ -95,7 +104,16 @@ defineEmits<Emit>();
 </script>
 
 <style scoped lang="less">
-.virtual-table {
+.virtual-table-container {
     height: 100%;
+    overflow: auto;
+}
+.virtual-table-header {
+    width: 100%;
+    table-layout: fixed;
+}
+.virtual-table-body {
+    width: 100%;
+    table-layout: fixed;
 }
 </style>

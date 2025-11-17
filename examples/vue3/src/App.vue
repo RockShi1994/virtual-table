@@ -51,33 +51,41 @@ const columns: Column[] = [
     {
         key: 'column9',
         title: 'Column 9'
-    },
-    {
-        key: 'column10',
-        title: 'Column 10'
-    },
-    {
-        key: 'column11',
-        title: 'Column 11'
-    },
-    {
-        key: 'column12',
-        title: 'Column 12'
-    },
-    {
-        key: 'column13',
-        title: 'Column 13'
-    },
-    {
-        key: 'column14',
-        title: 'Column 14'
-    },
-    {
-        key: 'column15',
-        title: 'Column 15'
     }
+    // {
+    //     key: 'column10',
+    //     title: 'Column 10'
+    // },
+    // {
+    //     key: 'column11',
+    //     title: 'Column 11'
+    // },
+    // {
+    //     key: 'column12',
+    //     title: 'Column 12'
+    // },
+    // {
+    //     key: 'column13',
+    //     title: 'Column 13'
+    // },
+    // {
+    //     key: 'column14',
+    //     title: 'Column 14'
+    // },
+    // {
+    //     key: 'column15',
+    //     title: 'Column 15'
+    // }
 ];
 const data = generateData(100);
+
+const el = document.createElement('div');
+el.innerHTML = '1234567';
+console.log(el);
 </script>
 
-<style scoped></style>
+<style scoped>
+.demo-virtual-table {
+    height: 400px;
+}
+</style>
