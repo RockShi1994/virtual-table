@@ -26,6 +26,9 @@ importers:
       vue:
         specifier: ^2.7.16
         version: 2.7.16
+      vue-class-setup:
+        specifier: 1.4.4
+        version: 1.4.4(vue@2.7.16)
     devDependencies:
       '@types/node':
         specifier: ^16.11.45
@@ -7174,6 +7177,10 @@ snapshots:
       - terser
 
   vscode-uri@3.1.0: {}
+
+  vue-class-setup@1.4.4(vue@2.7.16):
+    dependencies:
+      vue: 2.7.16
 
   vue-class-setup@1.4.4(vue@3.5.24(typescript@5.6.3)):
     dependencies:

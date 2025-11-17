@@ -11,7 +11,8 @@
     },
     "dependencies": {
         "@gez/table-core": "workspace:^",
-        "vue": "^2.7.16"
+        "vue": "^2.7.16",
+        "vue-class-setup": "1.4.4"
     },
     "devDependencies": {
         "@types/node": "^16.11.45",
