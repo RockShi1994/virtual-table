@@ -1,12 +1,5 @@
 <template>
-    <!-- <div class="table-header">
-        <div class="table-header-row">
-            <div class="table-header-cell" v-for="column in columns" :key="column.key">
-                {{ column.title }}
-            </div>
-        </div>
-    </div> -->
-    <thead>
+    <thead class="header">
         <tr>
             <th v-for="column in columns" :key="column.key">
                 {{ column.title }}
@@ -49,4 +42,10 @@ defineEmits<Emit>();
 </script>
 
 <style scoped lang="less">
+.header {
+    background-color: #fafafc;
+}
+th {
+    text-align: left;
+}
 </style>

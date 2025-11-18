@@ -69,7 +69,7 @@ export default defineComponent({
             : (this.$slots?.default as unknown as Function)();
 
         return h(
-            'div',
+            'td',
             {
                 ...eventMap,
                 ...this.$attrs

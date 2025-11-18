@@ -1,18 +1,19 @@
 <template>
-    <div class="virtual-table-container">
-        {{ colGroup }}
-        <table class="virtual-table-header">
-            <colgroup>
-                <col v-for="item in colGroup" :style="item"></col>
-            </colgroup>
-            <table-header :columns="columns"></table-header>
-        </table>
-        <table class="virtual-table-body">
-            <colgroup>
-                <col v-for="item in colGroup" :style="item"></col>
-            </colgroup>
-            <table-body :columns="columns" :data="data" :row-key="rowKey"></table-body>
-        </table>
+    <div class="virtual-table-wrapper">
+        <div class="virtual-table">
+            <table class="virtual-table-header">
+                <colgroup>
+                    <col v-for="item in colGroup" :style="item"></col>
+                </colgroup>
+                <table-header :columns="columns"></table-header>
+            </table>
+            <table class="virtual-table-body">
+                <colgroup>
+                    <col v-for="item in colGroup" :style="item"></col>
+                </colgroup>
+                <table-body :columns="columns" :data="data" :row-key="rowKey"></table-body>
+            </table>
+        </div>
     </div>
 </template>
 
@@ -36,7 +37,7 @@ class App extends Define<Props, Emit> {
     public get colGroup() {
         return this.columns.map((item) => {
             // 假设实际宽度为 40px
-            const actualWidth = 40;
+            const actualWidth = 200;
             // 宽度设置为 实际宽度 设置宽度 最小宽度 中的最大值
             const width =
                 Math.max(actualWidth, item.width || 0, item.minWidth || 0) +
@@ -104,16 +105,26 @@ defineEmits<Emit>();
 </script>
 
 <style scoped lang="less">
-.virtual-table-container {
-    height: 100%;
+.virtual-table-wrapper {
+    // height: 100%;
     overflow: auto;
+
+    border: 1px solid #efeff5;
 }
 .virtual-table-header {
     width: 100%;
     table-layout: fixed;
+    position: sticky;
+    top: 0;
+    overflow: scroll;
+    scrollbar-width: none;
+
+    border-spacing: 0;
 }
 .virtual-table-body {
-    width: 100%;
+    min-width: 100%;
     table-layout: fixed;
+
+    border-spacing: 0;
 }
 </style>

@@ -1,16 +1,9 @@
 <template>
-    <!-- <div class="table-body">
-        <div class="table-body-row" v-for="row in data" :key="row[rowKey]">
-            <div class="table-body-cell" v-for="column in columns" :key="column.key">
-                {{ row[column.dataIndex] }}
-            </div>
-        </div>
-    </div> -->
     <tbody>
         <tr v-for="row in data" :key="row[rowKey]">
-            <td v-for="column in columns" :key="column.key">
+            <body-cell v-for="column, index in columns" :key="column.key" :column="column" :row="row" :index="index">
                 {{ row[column.key] }}
-            </td>
+            </body-cell>
         </tr>
     </tbody>
 </template>
@@ -20,6 +13,7 @@ import { defineComponent, onMounted, onUnmounted, onUpdated } from 'vue';
 import { Define, PassOnTo, Setup } from 'vue-class-setup';
 
 import { Column } from '../types';
+import BodyCell from './body-cell';
 
 const name = 'virtual-table-body';
 

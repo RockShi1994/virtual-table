@@ -31,9 +31,9 @@ export const generateData = (rowCount: number) => {
     const rows: Row[] = [];
     for (let rowIdx = 0; rowIdx < rowCount; rowIdx++) {
         const firstName =
-            FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
+            FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)] || '';
         const lastName =
-            LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
+            LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)] || '';
         const age = Math.floor(Math.random() * (99 - 18 + 1)) + 18;
         rows.push({
             id: rowIdx + 1,
